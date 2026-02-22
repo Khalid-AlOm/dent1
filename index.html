@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Khalid Dental Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .booking-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .booking-form {
+            padding: 50px;
+        }
+        
+        .booking-info {
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: #003459;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .progress-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .progress-step.active .step-number {
+            background: #00a8e8;
+            color: white;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .available-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .slot-btn {
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slot-btn:hover {
+            border-color: #00a8e8;
+        }
+        
+        .slot-btn.selected {
+            background: #00a8e8;
+            color: white;
+            border-color: #00a8e8;
+        }
+        
+        .confirmation-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .confirmation-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        @media (max-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Khalid Dental Clinic</h1>
+                        <p>Your Smile, Our Priority</p>
+                    </div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="index.html#services"><i class="fas fa-teeth"></i> Services</a>
+                    <a href="index.html#doctors"><i class="fas fa-user-md"></i> Our Doctors</a>
+                    <a href="book.html" class="active"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                    <a href="appointments.html"><i class="fas fa-list-alt"></i> Appointments</a>
+                </div>
+                
+                <div class="nav-cta">
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-container">
+                <!-- Booking Form -->
+                <div class="booking-form">
+                    <div class="form-header">
+                        <h2>Book Your Appointment</h2>
+                        <p>Fill in your details to schedule your visit</p>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-step active">
+                                <div class="step-number">1</div>
+                                <span>Personal Info</span>
+                            </div>
+                            <div class="progress-step">
+                                <div class="step-number">2</div>
+                                <span>Appointment</span>
+                            </div>
+                            <div class="progress-step">
+                                <div class="step-number">3</div>
+                                <span>Confirmation</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="bookingForm" action="/book-appointment" method="POST">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step1">
+                            <h3>Personal Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required 
+                                       placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required 
+                                           placeholder="your.email@example.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required 
+                                           placeholder="(123) 456-7890">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dob">Date of Birth</label>
+                                <input type="date" id="dob" name="dob">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                    Next <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Appointment Details -->
+                        <div class="form-step" id="step2">
+                            <h3>Appointment Details</h3>
+                            
+                            <div class="form-group">
+                                <label for="service">Service Required *</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Select a Service</option>
+                                    <option value="teeth_cleaning">Teeth Cleaning - $80-$150</option>
+                                    <option value="dental_filling">Dental Filling - $150-$350</option>
+                                    <option value="root_canal">Root Canal - $700-$1500</option>
+                                    <option value="teeth_whitening">Teeth Whitening - $300-$600</option>
+                                    <option value="dental_implant">Dental Implant - $1500-$3000</option>
+                                    <option value="braces">Braces Consultation - Free</option>
+                                    <option value="checkup">Regular Checkup - $50-$100</option>
+                                    <option value="emergency">Emergency Treatment - $200+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="doctor">Preferred Doctor</label>
+                                <select id="doctor" name="doctor">
+                                    <option value="">Any Available Doctor</option>
+                                    <option value="dr_khalid">Dr. Khalid Al-Mansoor (Dental Surgeon)</option>
+                                    <option value="dr_sarah">Dr. Sarah Johnson (Orthodontist)</option>
+                                    <option value="dr_ahmed">Dr. Ahmed Hassan (Cosmetic Dentistry)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appointmentDate">Preferred Date *</label>
+                                    <input type="date" id="appointmentDate" name="appointmentDate" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Preferred Time *</label>
+                                    <div class="available-slots" id="timeSlots">
+                                        <!-- Time slots will be loaded here -->
+                                        <button type="button" class="slot-btn" data-time="09:00">9:00 AM</button>
+                                        <button type="button" class="slot-btn" data-time="10:00">10:00 AM</button>
+                                        <button type="button" class="slot-btn" data-time="11:00">11:00 AM</button>
+                                        <button type="button" class="slot-btn" data-time="14:00">2:00 PM</button>
+                                        <button type="button" class="slot-btn" data-time="15:00">3:00 PM</button>
+                                        <button type="button" class="slot-btn" data-time="16:00">4:00 PM</button>
+                                        <button type="button" class="slot-btn" data-time="17:00">5:00 PM</button>
+                                        <button type="button" class="slot-btn" data-time="18:00">6:00 PM</button>
+                                    </div>
+                                    <input type="hidden" id="selectedTime" name="selectedTime" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="notes">Additional Notes</label>
+                                <textarea id="notes" name="notes" rows="3" 
+                                          placeholder="Any special requirements, concerns, or symptoms..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                    Next <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Confirmation -->
+                        <div class="form-step" id="step3">
+                            <h3>Confirm Your Appointment</h3>
+                            
+                            <div class="confirmation-card" id="confirmationDetails">
+                                <!-- Confirmation details will be shown here -->
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="terms" required>
+                                    I agree to the <a href="#" onclick="alert('Terms and conditions will be shown here')">Terms & Conditions</a> and 
+                                    <a href="#" onclick="alert('Privacy policy will be shown here')">Privacy Policy</a> *
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="reminder">
+                                    Send me SMS & Email reminders before my appointment
+                                </label>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <i class="fas fa-check"></i> Confirm Booking
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Booking Information -->
+                <div class="booking-info">
+                    <h2><i class="fas fa-calendar-check"></i> Why Choose Us?</h2>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Safe & Sterile</h3>
+                            <p>Highest hygiene standards with advanced sterilization</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <h3>Flexible Hours</h3>
+                            <p>Open 7 days a week with evening appointments available</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <h3>Insurance Friendly</h3>
+                            <p>We work with most major insurance providers</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-wifi"></i>
+                            <h3>Free Wi-Fi</h3>
+                            <p>Stay connected while you wait in our comfortable lounge</p>
+                        </div>
+                    </div>
+                    
+                    <div class="emergency-contact">
+                        <h3><i class="fas fa-ambulance"></i> Emergency?</h3>
+                        <p>Call us immediately for urgent dental care</p>
+                        <a href="tel:+1234567890" class="btn btn-secondary">
+                            <i class="fas fa-phone"></i> (123) 456-7890
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        let currentStep = 1;
+        
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            // Show current step
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Update progress bar
+            document.querySelectorAll('.progress-step').forEach((s, index) => {
+                if (index + 1 <= step) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+        }
+        
+        function nextStep() {
+            if (validateStep(currentStep)) {
+                if (currentStep === 2) {
+                    updateConfirmation();
+                }
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+        
+        function prevStep() {
+            currentStep--;
+            showStep(currentStep);
+        }
+        
+        function validateStep(step) {
+            let isValid = true;
+            
+            if (step === 1) {
+                const name = document.getElementById('fullName').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                
+                if (!name || !email || !phone) {
+                    alert('Please fill in all required fields');
+                    isValid = false;
+                }
+            } else if (step === 2) {
+                const service = document.getElementById('service').value;
+                const date = document.getElementById('appointmentDate').value;
+                const time = document.getElementById('selectedTime').value;
+                
+                if (!service || !date || !time) {
+                    alert('Please select service, date, and time');
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+        
+        function updateConfirmation() {
+            const details = document.getElementById('confirmationDetails');
+            const formData = {
+                name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').options[document.getElementById('service').selectedIndex].text,
+                doctor: document.getElementById('doctor').value ? 
+                       document.getElementById('doctor').options[document.getElementById('doctor').selectedIndex].text : 'Any Available',
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('selectedTime').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            details.innerHTML = `
+                <div class="confirmation-item">
+                    <span>Name:</span>
+                    <strong>${formData.name}</strong>
+                </div>
+                <div class="confirmation-item">
+                    <span>Contact:</span>
+                    <strong>${formData.email} | ${formData.phone}</strong>
+                </div>
+                <div class="confirmation-item">
+                    <span>Service:</span>
+                    <strong>${formData.service}</strong>
+                </div>
+                <div class="confirmation-item">
+                    <span>Doctor:</span>
+                    <strong>${formData.doctor}</strong>
+                </div>
+                <div class="confirmation-item">
+                    <span>Date & Time:</span>
+                    <strong>${formData.date} at ${formData.time}</strong>
+                </div>
+                ${formData.notes ? `
+                <div class="confirmation-item">
+                    <span>Notes:</span>
+                    <strong>${formData.notes}</strong>
+                </div>
+                ` : ''}
+            `;
+        }
+        
+        // Initialize time slot selection
+        document.querySelectorAll('.slot-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('selectedTime').value = this.dataset.time;
+            });
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').min = today;
+        
+        // Handle form submission
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                dob: document.getElementById('dob').value,
+                gender: document.getElementById('gender').value,
+                service: document.getElementById('service').value,
+                doctor: document.getElementById('doctor').value,
+                appointmentDate: document.getElementById('appointmentDate').value,
+                selectedTime: document.getElementById('selectedTime').value,
+                notes: document.getElementById('notes').value,
+                appointmentId: 'APT' + Date.now() + Math.floor(Math.random() * 1000),
+                status: 'confirmed',
+                bookedAt: new Date().toISOString()
+            };
+            
+            try {
+                // Save to localStorage for demo
+                let appointments = JSON.parse(localStorage.getItem('appointments') || '[]');
+                appointments.push(formData);
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                
+                // Show success message
+                alert(`✅ Appointment Booked Successfully!\n\nYour Appointment ID: ${formData.appointmentId}\n\nWe have sent confirmation to ${formData.email}`);
+                
+                // Redirect to appointments page
+                window.location.href = 'appointments.html';
+                
+            } catch (error) {
+                alert('Error booking appointment. Please try again.');
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Confirm Booking';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
